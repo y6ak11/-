@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>شاشة المطبخ</h1>
+    <div id="orders"></div>
+
+    <script>
+      setInterval(loadOrders, 2000);
+
+      function loadOrders() {
+        fetch("/orders")
+          .then((res) => res.json())
+          .then((data) => {
+            let div = document.getElementById("orders");
+            div.innerHTML = "";
+
+            data.forEach((order) => {
+              div.innerHTML += `
+       <div class="card">
+         <h3>طاولة ${order.table}</h3>
+         <p>${order.items.map((i) => i.name + " x " + i.qty).join("<br>")}</p>
+         <button onclick="done(${order.id})">تم</button>
+       </div>
+     `;
+            });
+          });
+      }
+
+      function done(id) {
+        fetch("/done", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id }),
+        });
+      }
+    </script>
+  </body>
+</html>

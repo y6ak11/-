@@ -1,0 +1,14 @@
+{
+  "orders": [],
+  "menu": [
+    {"name": "لاتيه", "price": 3500},
+    {"name": "كابتشينو", "price": 2500},
+    {"name": "موهيتو", "price": 3500},
+    {"name": "كريب", "price": 4000}
+  ],
+  "stats": {
+    "total": 0,
+    "daily": {},
+    "monthly": {}
+  }
+}

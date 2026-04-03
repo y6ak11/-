@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <h1>لوحة الإدارة</h1>
+
+    <input id="name" placeholder="اسم المنتج" />
+    <input id="price" placeholder="السعر" />
+    <button onclick="addItem()">إضافة</button>
+
+    <script>
+      function addItem() {
+        fetch("/add-menu", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: document.getElementById("name").value,
+            price: document.getElementById("price").value,
+          }),
+        });
+      }
+    </script>
+  </body>
+</html>

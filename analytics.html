@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>إحصائيات</h1>
+
+    <div class="card">
+      <h2>أرباح اليوم</h2>
+      <p id="daily"></p>
+    </div>
+
+    <div class="card">
+      <h2>أرباح الشهر</h2>
+      <p id="monthly"></p>
+    </div>
+
+    <div class="card">
+      <h2>إجمالي الأرباح</h2>
+      <p id="total"></p>
+    </div>
+
+    <script>
+      fetch("/stats")
+        .then((res) => res.json())
+        .then((data) => {
+          let today = new Date().toISOString().slice(0, 10);
+          let month = today.slice(0, 7);
+
+          document.getElementById("daily").textContent = data.daily[today] || 0;
+          document.getElementById("monthly").textContent =
+            data.monthly[month] || 0;
+          document.getElementById("total").textContent = data.total;
+        });
+    </script>
+  </body>
+</html>
